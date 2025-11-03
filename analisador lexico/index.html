@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analisador Léxico — Autômato Dinâmico</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Analisador Léxico — Autômato Dinâmico</h1>
+            <p class="subtitle">Digite palavras (a–z). A tabela é construída reaproveitando estados.</p>
+        </header>
+
+        <section class="main-grid">
+            <aside class="left-pane">
+                <div class="input-group">
+                    <input id="wordInput" placeholder="Digite uma palavra (a–z) e pressione Enter ou Adicionar">
+                    <button id="addBtn">Adicionar</button>
+                    <button id="clearAllBtn" title="Limpar autômato e palavras">Limpar Tudo</button>
+                </div>
+
+                <div class="search-group">
+                    <input id="searchInput" placeholder="Pesquisar palavra (espaço para validar)">
+                </div>
+
+                <div class="words-list">
+                    <h3>Palavras adicionadas</h3>
+                    <ul id="wordsUl"></ul>
+                </div>
+            </aside>
+
+            <main class="right-pane">
+                <div class="table-wrap">
+                    <h3>Tabela de transição (δ)</h3>
+                    <div class="table-scroll">
+                        <table id="transitionTable" class="transition-table"></table>
+                    </div>
+                </div>
+
+                <div class="legend">
+                    <span class="legend-item"><strong>→</strong> Estado inicial</span>
+                    <span class="legend-item"><strong>*</strong> Estado final</span>
+                    <span class="legend-item highlight-sample">Destaque — caminho da palavra</span>
+                </div>
+
+                <div id="resultado"></div>
+            </main>
+        </section>
+
+        <footer>
+            <small>Implementação em HTML + CSS + JS. Reaproveitamento de estados com base nas transições.</small>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

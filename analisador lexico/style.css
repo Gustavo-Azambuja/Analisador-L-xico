@@ -1,0 +1,279 @@
+:root {
+    --bg: #0f1724;
+    --card: #111827;
+    --accent: #38bdf8;
+    --muted: #94a3b8;
+    --ok: #22c55e;
+    --err: #ef4444;
+    --highlight: #facc15;
+}
+
+* {
+    box-sizing: border-box;
+    font-family: 'Inter', system-ui, Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #3b82f6;
+    /* Azul príncipe */
+    color: #e6eef6;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+    font-size: 14px;
+}
+
+.container {
+    width: 100%;
+    max-width: 1100px;
+    background: #1e293b;
+    padding: 32px;
+    border-radius: 16px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+header p.subtitle {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+/* Layout principal */
+.main-grid {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 20px;
+}
+
+.left-pane {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.input-group input,
+.search-group input {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(125, 211, 252, 0.3);
+    background: #1f2937;
+    color: #e6eef6;
+    font-size: 14px;
+    outline: none;
+    transition: 0.2s;
+}
+
+.input-group input:focus,
+.search-group input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.3);
+}
+
+.input-group button,
+.clearAllBtn {
+    padding: 8px 16px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    font-weight: 500;
+    transition: 0.2s;
+}
+
+#addBtn {
+    background: var(--accent);
+    color: #0f1724;
+    margin-top: 6px;
+}
+
+#addBtn:hover {
+    background: #0ea5e9;
+}
+
+#clearAllBtn {
+    background: transparent;
+    color: var(--accent);
+    border: 1px solid rgba(56, 189, 248, 0.5);
+    margin-top: 6px;
+}
+
+#clearAllBtn:hover {
+    background: rgba(56, 189, 248, 0.1);
+}
+
+/* Lista de palavras */
+.words-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 280px;
+    overflow-y: auto;
+}
+
+.words-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: #1f2937;
+    cursor: pointer;
+    transition: 0.2s;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.words-list li:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+}
+
+.words-list .badge {
+    font-size: 12px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.15);
+    color: var(--accent);
+}
+
+/* Tabela de transição */
+.right-pane {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.table-wrap {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.transition-table {
+    border-collapse: collapse;
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 10px;
+}
+
+.transition-table th,
+.transition-table td {
+    padding: 10px 12px;
+    text-align: center;
+    font-size: 13px;
+    border: none;
+}
+
+.transition-table th {
+    position: sticky;
+    top: 0;
+    background: #1e293b;
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.state-cell {
+    text-align: left;
+    font-weight: 600;
+    background: #111827;
+    padding-left: 12px;
+}
+
+.state-final {
+    color: var(--ok);
+}
+
+td.highlight {
+    background: rgba(250, 204, 21, 0.2);
+    border-radius: 6px;
+}
+
+/* Resultado da pesquisa */
+#resultado {
+    font-weight: 600;
+    font-size: 15px;
+    min-height: 24px;
+}
+
+.letra-verde {
+    color: var(--ok);
+}
+
+.letra-vermelha {
+    color: var(--err);
+}
+
+/* Legenda */
+.legend {
+    display: flex;
+    gap: 12px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.legend-item {
+    background: #1f2937;
+    padding: 6px 10px;
+    border-radius: 10px;
+}
+
+/* Footer */
+footer {
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+    margin-top: 10px;
+}
+
+/* Responsividade */
+@media (max-width:900px) {
+    .main-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Estilo para estado inicial */
+.state-inicial {
+    color: var(--accent);
+    font-weight: bold;
+}
+
+/* Estilo para botão de remoção de palavra */
+.words-list button.remove-word {
+    background: transparent;
+    border: none;
+    color: var(--err);
+    font-size: 16px;
+    cursor: pointer;
+    margin-left: 10px;
+    transition: 0.2s;
+}
+
+.words-list button.remove-word:hover {
+    color: #ff6b6b;
+}
+
+/* Input de arquivo (import) */
+#importFile {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+td.prefix-match {
+    background-color: rgba(34, 197, 94, 0.2);
+    /* verde suave */
+    border-radius: 6px;
+}
+
+td.prefix-error {
+    background-color: rgba(239, 68, 68, 0.2);
+    /* vermelho suave */
+    border-radius: 6px;
+}
